@@ -37,6 +37,7 @@
                 <li><a href="#portfolio">Referenser</a></li>
                 <li><a href="#about">Om mig</a></li>
                 <li><a href="#contact">Boka mig</a></li>
+                <li><a href="faq.html">Vanliga frågor</a></li>
             </ul>
             <div class="social-icons">
                 <a href="https://instagram.com/johannabredinger" target="_blank" rel="noopener">
@@ -50,9 +51,24 @@
     </header>
 
     <section id="hero" class="hero">
-        <h2>Jag skapar innehåll som bygger förtroende och driver köp</h2>
+        <h2>Jag skapar innehåll som
+            <span class="rotator" aria-live="polite">
+                <!-- Orden som byts ut – ändra eller lägg till fritt -->
+                <span class="rotator-word is-active">bygger förtroende</span>
+                <span class="rotator-word">driver köp</span>
+                <span class="rotator-word">känns äkta</span>
+                <span class="rotator-word">stoppar scrollen</span>
+            </span>
+        </h2>
         <p>Autentiskt. Kreativt. Strategiskt.</p>
         <a href="#videos" class="cta">Se mina videor</a>
+
+        <!-- Stickers som svävar runt rubriken – ändra texterna fritt -->
+        <div class="hero-stickers" aria-hidden="true">
+            <span class="sticker sticker-1">✦ 70 000+ visningar</span>
+            <span class="sticker sticker-2">Selma-godkänt 🐾</span>
+            <span class="sticker sticker-3">Svensk UGC 🇸🇪</span>
+        </div>
         <img src="images/signatur/signatur.png" alt="Signatur" class="hero-signature">
     </section>
 
@@ -83,6 +99,10 @@
                 <img src="images/logos/smitten.jpg" alt="Smitten">
                 <img src="images/logos/bjorkhair.webp" class="bjorkhair" alt="Björk Hair">
                 <img src="images/logos/gos.png" alt="Glam of Sweden">
+                <img src="images/logos/pureness.jpg" alt="Pureness">
+                <img src="images/logos/sunda.png" alt="Sunda">
+
+
 
                 <img src="images/logos/airup.png" alt="">
                 <img src="images/logos/smartshake.png" class="smartshake" alt="">
@@ -91,6 +111,10 @@
                 <img src="images/logos/smitten.jpg" alt="">
                 <img src="images/logos/bjorkhair.webp" class="bjorkhair" alt="">
                 <img src="images/logos/gos.png" alt="">
+                <img src="images/logos/pureness.jpg" alt="">
+                <img src="images/logos/sunda.png" alt="">
+
+
 
                 <img src="images/logos/airup.png" alt="">
                 <img src="images/logos/smartshake.png" class="smartshake" alt="">
@@ -99,6 +123,10 @@
                 <img src="images/logos/smitten.jpg" alt="">
                 <img src="images/logos/bjorkhair.webp" class="bjorkhair" alt="">
                 <img src="images/logos/gos.png" alt="">
+                <img src="images/logos/pureness.jpg" alt="">
+                <img src="images/logos/sunda.png" alt="">
+
+
             </div>
         </div>
     </section>
@@ -122,68 +150,54 @@
         </div>
     </section>
 
+    <!-- VAD JAG ERBJUDER – klicka på en tjänst för att se ett exempel i telefonen.
+         Byt video/miniatyr per tjänst med data-video, data-poster och data-label. -->
     <section id="services" class="services">
         <h2>Vad jag <span class="hand">erbjuder</span></h2>
-        <div class="services-grid">
+        <p class="section-intro">Klicka på en tjänst för att se ett exempel.</p>
 
-            <div class="flip-card" data-video="video6.MP4">
-                <div class="flip-card-inner">
-                    <div class="flip-card-front">
-                        <h3>Testimonial/Review</h3>
-                        <img src="thumbnails/snatched.jpg" alt="Testimonial-video">
-                        <div class="hover-text">
-                            <div class="center-text">
-                              <p>Jag skapar professionella och övertygande testimonials som visar kunders
-                                verkliga erfarenheter – stärker förtroendet och ökar konverteringar.
-                            </p>
-                            </div>
-                            <h4>Klicka här för en preview</h4>
-                        </div>
-                    </div>
-                    <div class="flip-card-back">
-                        <video controls muted playsinline crossorigin="anonymous"></video>
-                    </div>
-                </div>
+        <div class="offer">
+            <div class="offer-list" role="tablist" aria-label="Tjänster">
+                <button type="button" class="offer-item active" role="tab" aria-selected="true"
+                        data-video="tanrevel.mp4" data-poster="thumbnails/tanrevel.jpg" data-label="Paid ad · Tanrevel">
+                    <span class="offer-num">01</span>
+                    <span class="offer-body">
+                        <span class="offer-title">Paid ads <span class="offer-sticker">Mest bokad ✦</span></span>
+                        <span class="offer-text">Annonser med stark hook, tydlig produktdemo och CTA – med 3 olika hooks per video att A/B-testa.</span>
+                        <span class="offer-chips"><span>Meta &amp; TikTok</span><span>Lanseringar</span></span>
+                    </span>
+                </button>
+
+                <button type="button" class="offer-item" role="tab" aria-selected="false"
+                        data-video="pureness.mp4" data-poster="thumbnails/pureness.jpg" data-label="Kampanj · Pureness">
+                    <span class="offer-num">02</span>
+                    <span class="offer-body">
+                        <span class="offer-title">Kampanjer</span>
+                        <span class="offer-text">Kreativt och strategiskt innehåll som engagerar er målgrupp, stärker varumärket och ökar den organiska räckvidden.</span>
+                        <span class="offer-chips"><span>Organiskt</span><span>Säsong &amp; event</span></span>
+                    </span>
+                </button>
+
+                <button type="button" class="offer-item" role="tab" aria-selected="false"
+                        data-video="video6.MP4" data-poster="thumbnails/snatched.jpg" data-label="Testimonial · Snatched">
+                    <span class="offer-num">03</span>
+                    <span class="offer-body">
+                        <span class="offer-title">Testimonial &amp; review</span>
+                        <span class="offer-text">Ärliga, personliga recensioner som visar hur produkten fungerar i vardagen – bygger förtroende och ökar konverteringen.</span>
+                        <span class="offer-chips"><span>Produktsidor</span><span>Sociala medier</span></span>
+                    </span>
+                </button>
             </div>
 
-            <div class="flip-card" data-video="copy_131E8181-0CDB-42A5-8AFA-D9C017431573.MOV">
-                <div class="flip-card-inner">
-                    <div class="flip-card-front">
-                        <h3>Paid Ads</h3>
-                        <img src="thumbnails/hellomela.jpg" alt="Paid ad-video">
-                        <div class="hover-text">
-                            <div class="center-text">
-                            <p>Jag skapar och optimerar betalda annonser på sociala medier för att snabbt
-                                nå rätt målgrupp, öka trafik, leads och försäljning.
-                            </p>
-                            </div>
-                            <h4>Klicka här för en preview</h4>
-                        </div>
-                    </div>
-                    <div class="flip-card-back">
-                        <video controls muted playsinline crossorigin="anonymous"></video>
-                    </div>
+            <div class="offer-phone">
+                <div class="offer-screen">
+                    <span class="offer-notch" aria-hidden="true"></span>
+                    <img class="offer-poster" src="thumbnails/tanrevel.jpg" alt="Exempel på paid ad för Tanrevel">
+                    <video class="offer-video" playsinline preload="none"></video>
+                    <button type="button" class="offer-play" aria-label="Spela exemplet">▶</button>
+                    <span class="offer-caption">Paid ad · Tanrevel</span>
                 </div>
-            </div>
-
-            <div class="flip-card" data-video="gallery-1786021265354.MP4">
-                <div class="flip-card-inner">
-                    <div class="flip-card-front">
-                        <h3>Campaigns</h3>
-                        <img src="thumbnails/glamofsweden.jpg" alt="Kampanjvideo">
-                        <div class="hover-text">
-                            <div class="center-text">
-                            <p>Jag skapar kreativt och strategiskt innehåll som engagerar din målgrupp,
-                                stärker varumärket och ökar organisk räckvidd.
-                            </p>
-                            </div>
-                            <h4>Klicka här för en preview</h4>
-                        </div>
-                    </div>
-                    <div class="flip-card-back">
-                        <video controls muted playsinline crossorigin="anonymous"></video>
-                    </div>
-                </div>
+                <span class="offer-float" aria-hidden="true">Exempel ♡</span>
             </div>
         </div>
     </section>
@@ -342,6 +356,7 @@
         </div>
 
         <p class="contact-email">Hellre mejl? <a href="mailto:ugc@johannabredinger.se">ugc@johannabredinger.se</a></p>
+        <p class="faq-link">Har du frågor om priser, leverans eller rättigheter? <a href="faq.html">Läs vanliga frågor →</a></p>
 
         <div class="write-message">Eller skriv ett meddelande</div>
 
@@ -357,6 +372,9 @@
         <p id="formMessage" style="display: none; margin-top: 15px"></p>
     </div>
   </section>
+
+  <!-- Boka mig-knapp som följer med i mobilen -->
+  <a href="#contact" class="sticky-book" aria-label="Boka mig">Boka mig ✦</a>
 
   <footer class="site-footer">
       <p><a href="mailto:ugc@johannabredinger.se">ugc@johannabredinger.se</a> · Malmö/Köpenhamn</p>

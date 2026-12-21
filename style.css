@@ -2016,3 +2016,681 @@ header .social-icons img:hover {
         font-size: 13px;
     }
 }
+
+/* =========================================================
+   HERO: levande ord + stickers
+   ========================================================= */
+
+/* Ordet som byts ut ligger på en egen rad så att rubriken inte hoppar */
+.hero h2 .rotator {
+    display: block;
+    position: relative;
+    height: 1.55em;          /* plats för g, j, p och y så att de inte kapas */
+    margin-top: 4px;
+    overflow: hidden;
+}
+
+.rotator-word {
+    position: absolute;
+    left: 0;
+    right: 0;
+    font-family: var(--font-hand);
+    font-weight: 700;
+    font-size: 1.1em;
+    line-height: 1.35;
+    color: #f6cfc6;
+    opacity: 0;
+    transform: translateY(70%);
+    transition: transform 0.55s cubic-bezier(.2,.8,.2,1), opacity 0.45s ease;
+    white-space: nowrap;
+}
+
+.rotator-word.is-active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.rotator-word.is-leaving {
+    opacity: 0;
+    transform: translateY(-70%);
+}
+
+/* Stickers */
+.hero-stickers {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.sticker {
+    position: absolute;
+    display: inline-block;
+    padding: 9px 16px;
+    border-radius: 14px;
+    background: #fff;
+    color: #2c2c2c;
+    font-family: "Poppins", sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+    white-space: nowrap;
+    animation: stickerFloat 6s ease-in-out infinite;
+}
+
+.sticker-1 {
+    left: 9%;
+    top: 58%;
+    --tilt: -6deg;
+    background: var(--accent);
+    color: #fff;
+}
+
+.sticker-2 {
+    right: 9%;
+    top: 34%;
+    --tilt: 5deg;
+    font-family: var(--font-hand);
+    font-weight: 700;
+    font-size: 22px;
+    padding: 6px 16px;
+    animation-delay: -2s;
+}
+
+.sticker-3 {
+    right: 13%;
+    bottom: 16%;
+    --tilt: -3deg;
+    background: var(--cream);
+    animation-delay: -4s;
+}
+
+@keyframes stickerFloat {
+    0%, 100% { transform: rotate(var(--tilt)) translateY(0); }
+    50%      { transform: rotate(var(--tilt)) translateY(-8px); }
+}
+
+/* ---------- Mindre rörelse om besökaren valt det ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .sticker {
+        animation: none;
+    }
+
+    .sticker {
+        transform: rotate(var(--tilt));
+    }
+}
+
+/* ---------- Mobil ---------- */
+@media (max-width: 768px) {
+    .rotator-word {
+        font-size: 1.05em;
+    }
+
+    /* stickers lägger sig på en rad under knappen i stället för att sväva */
+    .hero-stickers {
+        position: relative;
+        inset: auto;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 26px;
+        top: 65px;
+    }
+
+    .sticker {
+        position: static;
+        font-size: 12px;
+        padding: 7px 12px;
+    }
+
+    .sticker-2 {
+        font-size: 18px;
+        padding: 4px 12px;
+    }
+}
+
+/* Plats för sju menyknappar */
+.main-menu {
+    gap: 28px;
+}
+
+header .main-menu a[aria-current="page"] {
+    color: var(--accent-dark);
+}
+
+header .main-menu a[aria-current="page"]::after {
+    transform: scaleX(1);
+}
+
+/* =========================================================
+   BOKA MIG-KNAPP SOM FÖLJER MED (bara mobil)
+   ========================================================= */
+.sticky-book {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .sticky-book {
+        display: inline-block;
+        position: fixed;
+        left: 50%;
+        bottom: 18px;
+        transform: translate(-50%, 140%);
+        z-index: 900;
+        padding: 13px 30px;
+        border-radius: 999px;
+        background: var(--accent);
+        color: #fff;
+        font-family: "Poppins", sans-serif;
+        font-weight: 600;
+        font-size: 15px;
+        text-decoration: none;
+        box-shadow: 0 10px 26px rgba(169, 111, 103, 0.45);
+        opacity: 0;
+        transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+
+    .sticky-book.show {
+        transform: translate(-50%, 0);
+        opacity: 1;
+    }
+}
+
+/* =========================================================
+   LÄNK TILL VANLIGA FRÅGOR vid Boka mig
+   ========================================================= */
+.faq-link {
+    font-size: 0.95rem;
+    color: var(--text-soft);
+    margin: 4px 0 0;
+}
+
+.faq-link a {
+    color: var(--accent-dark);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.faq-link a:hover {
+    text-decoration: underline;
+}
+
+/* =========================================================
+   SIDAN VANLIGA FRÅGOR
+   ========================================================= */
+.faq-hero {
+    background: var(--blush);
+    padding: 70px 20px 50px;
+}
+
+.faq-hero h1 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 2.8rem;
+    margin: 0 0 10px;
+}
+
+.faq-hero .section-intro {
+    max-width: 540px;
+    margin: 0 auto;
+    color: var(--text-soft);
+    line-height: 1.6;
+}
+
+.faq {
+    padding: 50px 20px 80px;
+}
+
+.faq-list {
+    max-width: 760px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    text-align: left;
+}
+
+.faq-item {
+    background: #fff;
+    border-radius: 16px;
+    border: 1px solid rgba(197, 140, 132, 0.25);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+    transition: box-shadow 0.25s ease;
+}
+
+.faq-item[open] {
+    box-shadow: 0 10px 26px rgba(197, 140, 132, 0.18);
+}
+
+.faq-item summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 20px 56px 20px 24px;
+    position: relative;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 1.15rem;
+    color: #2c2c2c;
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+/* plustecken som blir minus */
+.faq-item summary::after {
+    content: "+";
+    position: absolute;
+    right: 22px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--blush);
+    color: var(--accent-dark);
+    font-family: "Poppins", sans-serif;
+    font-size: 20px;
+    line-height: 28px;
+    text-align: center;
+    transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.faq-item[open] summary::after {
+    content: "–";
+    background: var(--accent);
+    color: #fff;
+}
+
+.faq-item summary:hover {
+    color: var(--accent-dark);
+}
+
+.faq-answer {
+    padding: 0 24px 20px;
+}
+
+.faq-answer p {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.7;
+    color: #4a3f3d;
+}
+
+.faq-answer a {
+    color: var(--accent-dark);
+    font-weight: 600;
+}
+
+.faq-cta {
+    max-width: 760px;
+    margin: 50px auto 0;
+    background: var(--blush);
+    border-radius: 20px;
+    padding: 40px 24px;
+}
+
+.faq-cta h2 {
+    margin: 0 0 8px;
+    font-size: 1.9rem;
+}
+
+.faq-cta p {
+    color: var(--text-soft);
+    margin: 0 0 20px;
+}
+
+.faq-cta-buttons {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.cta.cta-outline {
+    background: transparent;
+    color: var(--accent-dark);
+    border: 2px solid var(--accent);
+}
+
+.cta.cta-outline:hover {
+    background: var(--accent);
+    color: #fff;
+}
+
+@media (max-width: 768px) {
+    .faq-hero {
+        padding: 50px 16px 36px;
+    }
+
+    .faq-hero h1 {
+        font-size: 2.1rem;
+    }
+
+    .faq-item summary {
+        font-size: 1.02rem;
+        padding: 18px 52px 18px 18px;
+    }
+
+    .faq-answer {
+        padding: 0 18px 18px;
+    }
+
+    .faq {
+        padding-bottom: 110px; /* plats för knappen längst ner */
+    }
+}
+
+/* Menyn får plats på en rad med sju knappar */
+nav {
+    max-width: 1120px;
+}
+
+header .main-menu {
+    gap: 26px;
+}
+
+header .main-menu a {
+    font-size: 16px;
+    white-space: nowrap;
+}
+
+@media (max-width: 1024px) and (min-width: 769px) {
+    header .main-menu {
+        gap: 18px;
+    }
+
+    header .main-menu a {
+        font-size: 15px;
+    }
+}
+
+/* =========================================================
+   VAD JAG ERBJUDER: tjänstelista + telefon
+   ========================================================= */
+.services .section-intro {
+    max-width: 520px;
+    margin: 8px auto 44px;
+    color: var(--text-soft);
+}
+
+.offer {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 60px;
+    max-width: 1000px;
+    margin: 0 auto;
+    align-items: center;
+    text-align: left;
+}
+
+.offer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.offer-item {
+    all: unset;
+    box-sizing: border-box;
+    display: flex;
+    gap: 18px;
+    padding: 22px 24px;
+    border-radius: 18px;
+    position: relative;
+    cursor: pointer;
+    opacity: 0.55;
+    transition: opacity 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.offer-item:hover {
+    opacity: 0.85;
+}
+
+.offer-item:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.offer-item.active {
+    opacity: 1;
+    background: #fff;
+    box-shadow: 0 10px 28px rgba(197, 140, 132, 0.22);
+}
+
+.offer-item.active::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 18px;
+    bottom: 18px;
+    width: 4px;
+    border-radius: 4px;
+    background: var(--accent);
+}
+
+.offer-num {
+    font-family: var(--font-hand);
+    font-weight: 700;
+    font-size: 34px;
+    line-height: 1;
+    color: var(--accent);
+}
+
+.offer-body {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.offer-title {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 22px;
+    color: #2c2c2c;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.offer-sticker {
+    font-family: "Poppins", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: #fff;
+    background: var(--accent);
+    padding: 5px 11px;
+    border-radius: 10px;
+    transform: rotate(3deg);
+    box-shadow: 0 4px 10px rgba(169, 111, 103, 0.3);
+}
+
+.offer-text {
+    font-family: "Poppins", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--text-soft);
+}
+
+.offer-chips {
+    display: none;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.offer-item.active .offer-chips {
+    display: flex;
+}
+
+.offer-chips span {
+    font-family: "Poppins", sans-serif;
+    font-size: 12px;
+    background: #fff;
+    border: 1px solid rgba(197, 140, 132, 0.35);
+    color: var(--accent-dark);
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+/* Telefonen */
+.offer-phone {
+    justify-self: center;
+    position: relative;
+    width: 280px;
+    aspect-ratio: 9 / 18.5;
+    border-radius: 42px;
+    padding: 9px;
+    background: linear-gradient(145deg, #ecc3b9 0%, #c58c84 50%, #a8695c 100%);
+    box-shadow: 0 30px 60px rgba(120, 70, 60, 0.28);
+}
+
+.offer-screen {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 34px;
+    overflow: hidden;
+    background: #eee;
+}
+
+.offer-notch {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90px;
+    height: 22px;
+    border-radius: 999px;
+    background: var(--accent);
+    z-index: 3;
+}
+
+.offer-poster,
+.offer-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.25s ease;
+}
+
+.offer-poster {
+    cursor: pointer;
+}
+
+.offer-video {
+    opacity: 0;
+    background: #000;
+}
+
+.offer-screen.playing .offer-video {
+    opacity: 1;
+    z-index: 2;
+}
+
+.offer-screen.switching .offer-poster {
+    opacity: 0;
+}
+
+.offer-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 64px;
+    height: 64px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.88);
+    color: var(--accent-dark);
+    font-size: 22px;
+    padding-left: 5px;
+    cursor: pointer;
+    z-index: 2;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+    transition: transform 0.2s ease;
+}
+
+.offer-play:hover {
+    transform: translate(-50%, -50%) scale(1.08);
+}
+
+.offer-caption {
+    position: absolute;
+    left: 14px;
+    bottom: 16px;
+    background: rgba(0, 0, 0, 0.55);
+    color: #fff;
+    font-family: "Poppins", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 999px;
+    z-index: 2;
+}
+
+.offer-screen.playing .offer-play,
+.offer-screen.playing .offer-caption {
+    display: none;
+}
+
+.offer-float {
+    position: absolute;
+    right: -44px;
+    top: 70px;
+    background: #fff;
+    font-family: var(--font-hand);
+    font-weight: 700;
+    font-size: 22px;
+    color: #2c2c2c;
+    padding: 6px 14px;
+    border-radius: 12px;
+    transform: rotate(6deg);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    z-index: 4;
+}
+
+/* ---------- Mobil ---------- */
+@media (max-width: 768px) {
+    .offer {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+
+    .offer-item {
+        padding: 18px 18px;
+        gap: 14px;
+    }
+
+    .offer-num {
+        font-size: 28px;
+    }
+
+    .offer-title {
+        font-size: 19px;
+    }
+
+    .offer-text {
+        font-size: 14px;
+    }
+
+    /* bara den valda tjänsten visar sin text i mobilen */
+    .offer-item:not(.active) .offer-text {
+        display: none;
+    }
+
+    .offer-phone {
+        width: 240px;
+    }
+
+    .offer-float {
+        right: -26px;
+        top: 50px;
+        font-size: 19px;
+    }
+}

@@ -238,53 +238,54 @@ popupBox.addEventListener("touchend", (e) => {
     touchStartX = null;
 });
 
-// ---------------- FLIP-CARD-VIDEO ----------------
-let currentlyFlippedCard = null;
+// ---------------- VAD JAG ERBJUDER: tjänster + telefon ----------------
+const offerItems = document.querySelectorAll(".offer-item");
+const offerScreen = document.querySelector(".offer-screen");
 
-document.querySelectorAll('.flip-card').forEach(card => {
-    card.addEventListener('click', () => {
-        const video = card.querySelector('video');
-        const fileName = card.dataset.video;
+if (offerItems.length && offerScreen) {
+    const offerPoster = offerScreen.querySelector(".offer-poster");
+    const offerVideo = offerScreen.querySelector(".offer-video");
+    const offerPlay = offerScreen.querySelector(".offer-play");
+    const offerCaption = offerScreen.querySelector(".offer-caption");
+    let activeOffer = document.querySelector(".offer-item.active") || offerItems[0];
 
-        // På mobil: öppna videon i popup-fönstret i stället för att vända kortet
-        if (isMobile()) {
-            if (fileName) openPopup(videoUrl(fileName));
-            return;
-        }
+    function stopOfferVideo() {
+        offerVideo.pause();
+        offerVideo.removeAttribute("src");
+        offerVideo.load();
+        offerScreen.classList.remove("playing");
+    }
 
-        // Pausa och nollställ video på tidigare flip-card
-        if (currentlyFlippedCard && currentlyFlippedCard !== card) {
-            const oldVideo = currentlyFlippedCard.querySelector('video');
-            currentlyFlippedCard.classList.remove('flipped');
-            if (oldVideo) {
-                oldVideo.pause();
-                oldVideo.muted = true;
-                oldVideo.removeAttribute("src");
-                oldVideo.load();
-            }
-        }
+    function selectOffer(item) {
+        if (item === activeOffer) return;
+        offerItems.forEach(i => {
+            i.classList.toggle("active", i === item);
+            i.setAttribute("aria-selected", i === item ? "true" : "false");
+        });
+        activeOffer = item;
+        stopOfferVideo();
+        offerScreen.classList.add("switching");
+        setTimeout(() => {
+            offerPoster.src = item.dataset.poster;
+            offerPoster.alt = `Exempel: ${item.dataset.label}`;
+            offerCaption.textContent = item.dataset.label;
+            offerScreen.classList.remove("switching");
+        }, 180);
+    }
 
-        const isFlipped = card.classList.toggle('flipped');
+    function playOffer() {
+        offerVideo.src = videoUrl(activeOffer.dataset.video);
+        offerVideo.muted = false;
+        offerVideo.controls = true;
+        offerScreen.classList.add("playing");
+        offerVideo.play().catch(() => {});
+    }
 
-        if (isFlipped) {
-            if (video && fileName) {
-                video.src = videoUrl(fileName);
-                video.muted = true;
-                video.playsInline = true;
-                video.play().catch(() => {});
-            }
-            currentlyFlippedCard = card;
-        } else {
-            if (video) {
-                video.pause();
-                video.muted = true;
-                video.removeAttribute("src");
-                video.load();
-            }
-            currentlyFlippedCard = null;
-        }
-    });
-});
+    offerItems.forEach(item => item.addEventListener("click", () => selectOffer(item)));
+    offerPlay.addEventListener("click", playOffer);
+    offerPoster.addEventListener("click", playOffer);
+    offerVideo.addEventListener("ended", stopOfferVideo);
+}
 
 // ---------------- REFERENSER: visa citatet vid tryck (mobil) ----------------
 document.querySelectorAll('.video-trigger').forEach(item => {
@@ -301,7 +302,7 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
 
 const revealTargets = document.querySelectorAll(
     ".stats .stat, .videos h2, .videos .section-intro, .video-filters, .carousel, " +
-    ".services h2, .services-grid, .process h2, .process .section-intro, .process-step, " +
+    ".services h2, .services .section-intro, .offer-list, .offer-phone, .process h2, .process .section-intro, .process-step, " +
     ".portfolio h2, .video-grid, " +
     ".about-container, .contact h2, .booking-buttons"
 );
@@ -326,6 +327,23 @@ if (!reduceMotion && "IntersectionObserver" in window) {
     }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
 
     revealTargets.forEach(el => revealObserver.observe(el));
+}
+
+// ---------------- LEVANDE ORD I HERO ----------------
+const rotatorWords = document.querySelectorAll(".rotator-word");
+if (rotatorWords.length > 1 && !reduceMotion) {
+    let wordIndex = 0;
+    setInterval(() => {
+        const current = rotatorWords[wordIndex];
+        wordIndex = (wordIndex + 1) % rotatorWords.length;
+        const next = rotatorWords[wordIndex];
+
+        current.classList.remove("is-active");
+        current.classList.add("is-leaving");
+        next.classList.add("is-active");
+
+        setTimeout(() => current.classList.remove("is-leaving"), 600);
+    }, 2800);
 }
 
 // ---------------- SIFFROR SOM RÄKNAS UPP ----------------
@@ -358,6 +376,25 @@ if (!reduceMotion && "IntersectionObserver" in window) {
         });
     }, { threshold: 0.6 });
     counters.forEach(el => countObserver.observe(el));
+}
+
+// ---------------- BOKA MIG-KNAPP SOM FÖLJER MED (mobil) ----------------
+// Visas när man skrollat förbi hero, döljs när man redan är vid "Boka mig".
+const stickyBook = document.querySelector(".sticky-book");
+if (stickyBook && "IntersectionObserver" in window) {
+    const heroEl = document.getElementById("hero");
+    const contactEl = document.getElementById("contact");
+    let heroVisible = true;
+    let contactVisible = false;
+
+    const updateSticky = () => {
+        stickyBook.classList.toggle("show", !heroVisible && !contactVisible);
+    };
+
+    new IntersectionObserver(([entry]) => { heroVisible = entry.isIntersecting; updateSticky(); },
+        { threshold: 0.1 }).observe(heroEl);
+    new IntersectionObserver(([entry]) => { contactVisible = entry.isIntersecting; updateSticky(); },
+        { threshold: 0.05 }).observe(contactEl);
 }
 
 // ---------------- CALENDLY & KONTAKTFORMULÄR ----------------
