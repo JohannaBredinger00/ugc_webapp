@@ -113,6 +113,45 @@ function showVideoAt(index) {
         : "";
 }
 
+// ---------------- FÖRHANDSVISNING VID HOVER (bara dator) ----------------
+// Videon spelas tyst i kortet när muspekaren ligger över det.
+const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+function addHoverPreview(card, v) {
+    if (!canHover) return; // mobil/surfplatta: tryck öppnar popupen som vanligt
+
+    let timer = null;
+    let preview = null;
+
+    card.addEventListener("mouseenter", () => {
+        // liten fördröjning så att videor inte laddas när man bara drar musen förbi
+        timer = setTimeout(() => {
+            preview = document.createElement("video");
+            preview.className = "ugc-preview";
+            preview.src = videoUrl(v.file);
+            preview.muted = true;
+            preview.loop = true;
+            preview.playsInline = true;
+            preview.preload = "auto";
+            preview.addEventListener("playing", () => card.classList.add("previewing"));
+            card.appendChild(preview);
+            preview.play().catch(() => {});
+        }, 250);
+    });
+
+    card.addEventListener("mouseleave", () => {
+        clearTimeout(timer);
+        card.classList.remove("previewing");
+        if (preview) {
+            preview.pause();
+            preview.removeAttribute("src");
+            preview.load();
+            preview.remove();
+            preview = null;
+        }
+    });
+}
+
 function renderVideos(filter = "Alla") {
     grid.innerHTML = "";
     currentList = VIDEOS.filter(v => filter === "Alla" || v.niche === filter);
@@ -134,6 +173,7 @@ function renderVideos(filter = "Alla") {
             `;
 
             card.addEventListener("click", () => showVideoAt(index));
+            addHoverPreview(card, v);
             grid.appendChild(card);
         });
 
@@ -255,6 +295,70 @@ document.querySelectorAll('.video-trigger').forEach(item => {
         if (!wasOpen) item.classList.add('show-text');
     });
 });
+
+// ---------------- MJUKA IN-ANIMATIONER VID SKROLL ----------------
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const revealTargets = document.querySelectorAll(
+    ".stats .stat, .videos h2, .videos .section-intro, .video-filters, .carousel, " +
+    ".services h2, .services-grid, .process h2, .process .section-intro, .process-step, " +
+    ".portfolio h2, .video-grid, " +
+    ".about-container, .contact h2, .booking-buttons"
+);
+
+if (!reduceMotion && "IntersectionObserver" in window) {
+    revealTargets.forEach((el, i) => {
+        el.classList.add("reveal");
+        // korten i siffraden kommer in lite efter varandra
+        if (el.classList.contains("stat")) el.style.transitionDelay = `${(i % 3) * 120}ms`;
+        if (el.classList.contains("process-step")) {
+            const n = [...el.parentElement.children].indexOf(el);
+            el.style.transitionDelay = `${n * 120}ms`;
+        }
+    });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("visible");
+            revealObserver.unobserve(entry.target); // bara en gång
+        });
+    }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
+
+    revealTargets.forEach(el => revealObserver.observe(el));
+}
+
+// ---------------- SIFFROR SOM RÄKNAS UPP ----------------
+function formatNumber(n) {
+    return n.toLocaleString("sv-SE");
+}
+
+function countUp(el) {
+    const target = Number(el.dataset.count);
+    const suffix = el.dataset.suffix || "";
+    const duration = 1400;
+    const start = performance.now();
+
+    function step(now) {
+        const t = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - t, 3); // saktar in mot slutet
+        el.textContent = formatNumber(Math.round(target * eased)) + suffix;
+        if (t < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+}
+
+const counters = document.querySelectorAll(".stat-number[data-count]");
+if (!reduceMotion && "IntersectionObserver" in window) {
+    const countObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            countUp(entry.target);
+            countObserver.unobserve(entry.target);
+        });
+    }, { threshold: 0.6 });
+    counters.forEach(el => countObserver.observe(el));
+}
 
 // ---------------- CALENDLY & KONTAKTFORMULÄR ----------------
 document.addEventListener("DOMContentLoaded", function () {

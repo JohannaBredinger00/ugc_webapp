@@ -1,4 +1,3 @@
-
 html, body {
     overflow-x: hidden;
 }
@@ -1398,4 +1397,622 @@ nav ul {
 
     .carousel-btn.prev { left: -8px; }
     .carousel-btn.next { right: -8px; }
+}
+
+/* =========================================================
+   UPPGRADERING: siffror, hover-förhandsvisning, in-animationer
+   ========================================================= */
+
+/* ---------- Siffror / sociala bevis ---------- */
+.stats {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 0;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 34px 20px 10px;
+}
+
+.stat {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 0 20px;
+}
+
+.stat + .stat {
+    border-left: 1px solid rgba(197, 140, 132, 0.35);
+}
+
+.stat-number {
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--accent-dark);
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+
+.stat-number.stat-brands {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.4;
+    padding-top: 8px;
+}
+
+.stat-label {
+    font-size: 14px;
+    color: var(--text-soft);
+}
+
+/* ---------- Förhandsvisning vid hover ---------- */
+.ugc-card .ugc-preview {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
+
+.ugc-card.previewing .ugc-preview {
+    opacity: 1;
+}
+
+.ugc-card .ugc-play,
+.ugc-card .ugc-label {
+    z-index: 1;
+}
+
+.ugc-card.previewing .ugc-play {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.8);
+}
+
+.ugc-card .ugc-play {
+    transition: transform 0.2s, opacity 0.25s;
+}
+
+/* ---------- Mjuka in-animationer ---------- */
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+/* ---------- Mobil ---------- */
+@media (max-width: 768px) {
+    .stats {
+        padding: 26px 10px 6px;
+    }
+
+    .stat {
+        padding: 0 8px;
+    }
+
+    .stat-number {
+        font-size: 24px;
+    }
+
+    .stat-number.stat-brands {
+        font-size: 13px;
+        padding-top: 4px;
+    }
+
+    .stat-label {
+        font-size: 12px;
+    }
+}
+
+/* =========================================================
+   TYPOGRAFI: Playfair Display för rubriker, Poppins för brödtext
+   ========================================================= */
+:root {
+    --font-heading: "Playfair Display", Georgia, "Times New Roman", serif;
+}
+
+h2,
+.about-text h2,
+.contact h2,
+.booking-card h3,
+.stat-number {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+/* Sektionsrubriker lite större och luftigare */
+.videos h2,
+.services h2,
+.portfolio h2,
+.contact h2 {
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+}
+
+/* Hero-rubriken */
+.hero h2 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 52px;
+    line-height: 1.15;
+}
+
+/* Taglinen i kursiv serif för en redaktionell känsla */
+.hero > p:not(.hero-trust) {
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-weight: 500;
+    font-size: 22px;
+    letter-spacing: 0.02em;
+}
+
+/* Varumärkena i siffraden behåller Poppins */
+.stat-number.stat-brands {
+    font-family: "Poppins", sans-serif;
+    letter-spacing: 0;
+}
+
+@media (max-width: 768px) {
+    .hero h2 {
+        font-size: 34px;
+    }
+
+    .hero > p:not(.hero-trust) {
+        font-size: 18px;
+    }
+
+    .videos h2,
+    .services h2,
+    .portfolio h2,
+    .contact h2 {
+        font-size: 1.7rem;
+    }
+}
+
+/* =========================================================
+   MOBILRAM runt videorna i "Mina videor"
+   Byt --phone-frame för en annan färg på ramen, t.ex. #c58c84 (rosé)
+   ========================================================= */
+:root {
+    --phone-frame: #c58c84;
+}
+
+.carousel .ugc-card {
+    box-sizing: border-box;
+    border: 4px solid transparent;
+    border-radius: 26px;
+    /* tonad ram: rosé -> terrakotta */
+    background:
+        linear-gradient(#eee, #eee) padding-box,
+        linear-gradient(145deg, #ecc3b9 0%, #c58c84 50%, #a8695c 100%) border-box;
+    box-shadow:
+        0 10px 24px rgba(0, 0, 0, 0.14),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+/* Kameran/"notchen" högst upp */
+.carousel .ugc-card::before {
+    content: "";
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 28%;
+    height: 11px;
+    border-radius: 999px;
+    background: var(--phone-frame);
+    z-index: 2;
+    pointer-events: none;
+}
+
+.carousel .ugc-card:hover,
+.carousel .ugc-card:focus-visible {
+    box-shadow:
+        0 16px 34px rgba(0, 0, 0, 0.2),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+@media (max-width: 768px) {
+    .carousel .ugc-card {
+        border-width: 3px;
+        border-radius: 20px;
+    }
+
+    .carousel .ugc-card::before {
+        top: 4px;
+        height: 8px;
+    }
+}
+
+/* =========================================================
+   MER PERSONLIGHET: header, färgblock och handskrivna accentord
+   ========================================================= */
+:root {
+    --blush: #f6e7e2;
+    --cream: #fffaf7;
+    --font-hand: "Caveat", "Segoe Print", cursive;
+}
+
+/* ---------- Header: krämvit med mörk text och rosé accent ---------- */
+header {
+    background: var(--cream);
+    border-bottom: 1px solid rgba(197, 140, 132, 0.25);
+    box-shadow: 0 2px 14px rgba(0, 0, 0, 0.04);
+    padding: 24px 40px;
+}
+
+header nav a,
+header .main-menu a {
+    color: #2c2c2c;
+    position: relative;
+}
+
+/* tunn rosé linje som växer fram under menylänkarna */
+header .main-menu a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 100%;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease;
+}
+
+header .main-menu a:hover {
+    color: var(--accent-dark);
+}
+
+header .main-menu a:hover::after {
+    transform: scaleX(1);
+}
+
+/* ikonerna var vita för den rosa headern – gör dem mörka */
+header .social-icons img {
+    filter: brightness(0);
+    opacity: 0.75;
+}
+
+header .social-icons img:hover {
+    opacity: 1;
+}
+
+/* ---------- Färgblock: varannan sektion i blush ---------- */
+.videos,
+.portfolio,
+.contact {
+    background: var(--blush);
+}
+
+.services {
+    padding: 80px 20px;
+}
+
+/* Referenser får full bredd så att färgen går kant i kant */
+.portfolio {
+    max-width: none;
+    margin: 0;
+    padding: 80px 20px;
+}
+
+.portfolio .video-grid {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.contact {
+    padding: 80px 20px 60px;
+}
+
+.site-footer {
+    background: var(--blush);
+    border-top: 1px solid rgba(197, 140, 132, 0.2);
+}
+
+/* ---------- Handskrivna accentord i rubrikerna ---------- */
+.hand {
+    font-family: var(--font-hand);
+    font-weight: 700;
+    font-style: normal;
+    color: var(--accent);
+    font-size: 1.35em;
+    line-height: 0.8;
+    display: inline-block;
+    transform: rotate(-3deg) translateY(2px);
+    margin-left: 0.1em;
+    letter-spacing: 0;
+}
+
+/* Hjärtsvans efter accentordet – liten detalj som knyter an till signaturen */
+.videos h2 .hand::after,
+.contact h2 .hand::after {
+    content: "♡";
+    font-size: 0.5em;
+    margin-left: 0.15em;
+    vertical-align: super;
+    opacity: 0.8;
+}
+
+@media (max-width: 768px) {
+    header {
+        padding: 16px 20px;
+    }
+
+    .services,
+    .portfolio,
+    .contact {
+        padding: 56px 16px;
+    }
+}
+
+/* Siffror i Playfair: raka siffror i stället för "gammaldags" */
+.stat-number {
+    font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* =========================================================
+   SÅ GÅR ETT SAMARBETE TILL
+   ========================================================= */
+.process {
+    background: #fff;
+    padding: 80px 20px;
+}
+
+.process .section-intro {
+    max-width: 520px;
+    margin: 8px auto 40px;
+    color: var(--text-soft);
+}
+
+.process-steps {
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+    max-width: 1000px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    position: relative;
+}
+
+/* tunn streckad linje som binder ihop stegen */
+.process-steps::before {
+    content: "";
+    position: absolute;
+    top: 34px;
+    left: 12%;
+    right: 12%;
+    border-top: 2px dashed rgba(197, 140, 132, 0.45);
+    z-index: 0;
+}
+
+.process-step {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 0 6px;
+}
+
+.step-icon {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: var(--blush);
+    border: 2px solid #fff;
+    box-shadow: 0 6px 16px rgba(197, 140, 132, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    transition: transform 0.25s ease;
+}
+
+.process-step:hover .step-icon {
+    transform: translateY(-4px) rotate(-4deg);
+}
+
+.step-number {
+    font-family: var(--font-hand);
+    font-weight: 700;
+    font-size: 26px;
+    color: var(--accent);
+    margin-top: 10px;
+    line-height: 1;
+}
+
+.process-step h3 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 20px;
+    margin: 6px 0 8px;
+}
+
+.process-step p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-soft);
+    margin: 0;
+    max-width: 220px;
+}
+
+/* =========================================================
+   OM MIG: polaroider och fun facts
+   ========================================================= */
+.polaroids {
+    position: relative;
+    padding-top: 30px;
+}
+
+/* lite bredare text så att fun facts får plats två och två */
+.about-text {
+    max-width: 440px;
+}
+
+/* ta bort den gamla dekorrutan bakom bilden */
+.about-image.polaroids::before {
+    display: none;
+}
+
+.polaroid {
+    margin: 0;
+    background: #fff;
+    padding: 12px 12px 0;
+    border-radius: 4px;
+    box-shadow:
+        0 10px 24px rgba(0, 0, 0, 0.10),
+        0 2px 6px rgba(0, 0, 0, 0.06);
+    transition: transform 0.3s ease;
+}
+
+.polaroid img {
+    display: block;
+    width: 100%;
+    max-width: none;
+    border-radius: 2px;
+    box-shadow: none;
+    object-fit: cover;
+}
+
+.about-image .polaroid img:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.polaroid figcaption {
+    font-family: var(--font-hand);
+    font-weight: 700;
+    font-size: 22px;
+    color: #4a3f3d;
+    text-align: center;
+    padding: 10px 0 12px;
+}
+
+.polaroid-main {
+    width: 290px;
+    margin-left: auto;
+    transform: rotate(2.5deg);
+}
+
+.polaroid-small {
+    position: absolute;
+    width: 150px;
+    left: -22px;
+    top: -24px;
+    transform: rotate(-7deg);
+    padding: 8px 8px 0;
+}
+
+.polaroid-small img {
+    aspect-ratio: 1 / 1;
+}
+
+.polaroid-small figcaption {
+    font-size: 18px;
+    padding: 6px 0 8px;
+}
+
+.polaroid:hover {
+    transform: rotate(0deg) scale(1.03);
+    z-index: 2;
+}
+
+.fun-facts {
+    list-style: none;
+    padding: 0;
+    margin: 4px 0 22px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.fun-facts li {
+    background: var(--blush);
+    color: #4a3f3d;
+    font-size: 13.5px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(197, 140, 132, 0.3);
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.fun-facts li:hover {
+    transform: translateY(-2px) rotate(-1deg);
+    background: #f1d9d2;
+}
+
+/* ---------- Mobil ---------- */
+@media (max-width: 768px) {
+    .process {
+        padding: 56px 16px;
+    }
+
+    .process-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 32px 16px;
+    }
+
+    .process-steps::before {
+        display: none;
+    }
+
+    .step-icon {
+        width: 56px;
+        height: 56px;
+        font-size: 24px;
+    }
+
+    .process-step h3 {
+        font-size: 17px;
+    }
+
+    .process-step p {
+        font-size: 13px;
+    }
+
+    .about-container {
+        align-items: center;
+    }
+
+    .polaroids {
+        margin: 0 auto;
+        padding-left: 30px;
+        padding-top: 24px;
+    }
+
+    .polaroid-main {
+        width: 240px;
+    }
+
+    .polaroid-small {
+        width: 115px;
+        left: -14px;
+        top: -18px;
+    }
+
+    .fun-facts li {
+        font-size: 13px;
+    }
 }

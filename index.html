@@ -8,11 +8,22 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Caveat:wght@600;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css" />
 
     <link rel="icon" href="images/initialerjb.png" type="image/png">
+
+    <!-- Förhandsbild när länken delas (mejl, Messenger, LinkedIn, Slack m.m.) -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://johannabredinger.se/">
+    <meta property="og:title" content="Johanna Bredinger – UGC-kreatör">
+    <meta property="og:description" content="Autentiska videor för paid ads, testimonials och kampanjer inom träning, skönhet och lifestyle.">
+    <meta property="og:image" content="https://johannabredinger.se/images/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="sv_SE">
+    <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 
@@ -42,8 +53,23 @@
         <h2>Jag skapar innehåll som bygger förtroende och driver köp</h2>
         <p>Autentiskt. Kreativt. Strategiskt.</p>
         <a href="#videos" class="cta">Se mina videor</a>
-        <p class="hero-trust">UGC för Desenio, Smitten, Björk Hair, Airup m.fl.</p>
         <img src="images/signatur/signatur.png" alt="Signatur" class="hero-signature">
+    </section>
+
+    <!-- NY: SIFFROR / SOCIALA BEVIS – ändra texterna fritt -->
+    <section class="stats" aria-label="I siffror">
+        <div class="stat">
+            <span class="stat-number" data-count="70000" data-suffix="+">70 000+</span>
+            <span class="stat-label">visningar på en video</span>
+        </div>
+        <div class="stat">
+            <span class="stat-number" data-count="2" data-suffix=" år">2 år</span>
+            <span class="stat-label">som UGC-kreatör</span>
+        </div>
+        <div class="stat">
+            <span class="stat-number stat-brands">Tanrevel · Pureness · Desenio</span>
+            <span class="stat-label">m.fl. varumärken jag skapat för</span>
+        </div>
     </section>
 
     <!-- LOGOS – flyttad upp direkt under hero -->
@@ -79,7 +105,7 @@
 
     <!-- NY: VIDEOPORTFOLIO – videorna läggs till i script.js (listan VIDEOS) -->
     <section id="videos" class="videos">
-        <h2>Mina videor</h2>
+        <h2>Mina <span class="hand">videor</span></h2>
         <p class="section-intro">Ett urval av UGC jag skapat. Bläddra med pilarna och klicka på en video för att se den med ljud.</p>
 
         <div class="video-filters" role="group" aria-label="Filtrera videor">
@@ -97,7 +123,7 @@
     </section>
 
     <section id="services" class="services">
-        <h2>Vad jag erbjuder</h2>
+        <h2>Vad jag <span class="hand">erbjuder</span></h2>
         <div class="services-grid">
 
             <div class="flip-card" data-video="video6.MP4">
@@ -162,8 +188,41 @@
         </div>
     </section>
 
+    <!-- NY: SÅ GÅR ETT SAMARBETE TILL -->
+    <section id="process" class="process">
+        <h2>Så går ett <span class="hand">samarbete</span> till</h2>
+        <p class="section-intro">Strukturerat och smidigt – från första idé till färdig video.</p>
+
+        <ol class="process-steps">
+            <li class="process-step">
+                <span class="step-icon" aria-hidden="true">💬</span>
+                <span class="step-number">1</span>
+                <h3>Brief</h3>
+                <p>Vi pratar om era mål, er målgrupp och produkten. Ni skickar en brief – eller så tar vi fram den tillsammans.</p>
+            </li>
+            <li class="process-step">
+                <span class="step-icon" aria-hidden="true">✍️</span>
+                <span class="step-number">2</span>
+                <h3>Manus &amp; idéer</h3>
+                <p>Jag tar fram hooks och manus som ni godkänner innan något spelas in.</p>
+            </li>
+            <li class="process-step">
+                <span class="step-icon" aria-hidden="true">🎬</span>
+                <span class="step-number">3</span>
+                <h3>Inspelning</h3>
+                <p>Jag filmar, klipper och lägger till undertexter i de format ni behöver.</p>
+            </li>
+            <li class="process-step">
+                <span class="step-icon" aria-hidden="true">📦</span>
+                <span class="step-number">4</span>
+                <h3>Leverans</h3>
+                <p>Ni får färdiga filer, redo att publicera eller använda i annonser – i tid.</p>
+            </li>
+        </ol>
+    </section>
+
     <section id="portfolio" class="portfolio">
-        <h2>Referenser</h2>
+        <h2>Vad kunder <span class="hand">säger</span></h2>
         <div class="video-grid">
             <div class="video-trigger">
                 <img src="thumbnails/smitten.jpg" alt="Smitten">
@@ -223,14 +282,30 @@
 
     <section id="about" class="about">
         <div class="about-container">
-            <div class="about-image">
-                <img src="thumbnails/thumbnail_IMG_9778.jpg" alt="Johanna Bredinger">
+            <div class="about-image polaroids">
+                <figure class="polaroid polaroid-main">
+                    <img src="thumbnails/om-mig.jpg" alt="Johanna Bredinger">
+                    <figcaption>Hej, det är jag! ♡</figcaption>
+                </figure>
+                <!-- Lägg en bild på Selma som images/selma.jpg – finns den inte döljs polaroiden automatiskt -->
+                <figure class="polaroid polaroid-small">
+                    <img src="images/selma.jpg" alt="Selma, min cocker spaniel" onerror="this.closest('.polaroid').remove()">
+                    <figcaption>Selma 🐾</figcaption>
+                </figure>
             </div>
             <div class="about-text">
-                <h2>Om Johanna</h2>
+                <h2>Om <span class="hand">Johanna</span></h2>
                 <p>Jag är UGC-kreatör baserad i Malmö/Köpenhamn och har skapat innehåll för varumärken inom träning, skönhet och lifestyle i två år.
                     Jag gör videor som känns äkta och inte som reklam – med en tydlig hook, en naturlig produktdemo och en CTA som driver köp.</p>
                 <p>Med bakgrund inom projektledning är jag strukturerad, håller deadlines och gör samarbetet smidigt från brief till leverans.</p>
+                <!-- Fun facts – ändra eller lägg till fritt -->
+                <ul class="fun-facts">
+                    <li>🐶 Selma är min medkreatör</li>
+                    <li>📍 Malmö/Köpenhamn</li>
+                    <li>💻 Utvecklare som blev kreatör</li>
+                    <li>📋 Projektledare i grunden</li>
+                    <li>🎬 Skapar på svenska & engelska</li>
+                </ul>
                 <div class="social-links">
                     <a href="https://instagram.com/johannabredinger" target="_blank" rel="noopener">Instagram</a>
                     <a href="https://tiktok.com/@johannabredinger" target="_blank" rel="noopener">TikTok</a>
@@ -240,7 +315,7 @@
     </section>
 
   <section id="contact" class="contact">
-    <h2>Boka mig</h2>
+    <h2>Boka <span class="hand">mig</span></h2>
     <p>Välj det möte som passar dig bäst – enkelt och smidigt direkt online</p>
     <p class="price-note">Priser på förfrågan – jag sätter ihop paket efter era behov och budget.</p>
     <div class="contact-container">
