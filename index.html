@@ -10,9 +10,13 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Caveat:wght@600;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="style.css?v=3" />
+    <link rel="stylesheet" href="style.css?v=6" />
 
     <link rel="icon" href="images/initialerjb.png" type="image/png">
+
+    <!-- TrustBox script (Trustpilot) -->
+    <script type="text/javascript" src="https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js" async></script>
+    <!-- End TrustBox script -->
 
     <!-- Förhandsbild när länken delas (mejl, Messenger, LinkedIn, Slack m.m.) -->
     <meta property="og:type" content="website">
@@ -240,51 +244,61 @@
         </ol>
     </section>
 
-    <section id="portfolio" class="portfolio">
-        <h2>Vad kunder <span class="hand">säger</span></h2>
-        <div class="video-grid">
-            <div class="video-trigger">
-                <img src="thumbnails/smitten.jpg" alt="Smitten">
-                <div class="video-overlay-text">
-                    <div class="center-text">
-                     <p>"Vi älskar ditt content - så bra jobbat!! Tack för ett så smidigt samarbete, vi hör mer än gärna av oss i framtiden"
-                    </p>
-                    </div>
-                    <h4>~Smitten</h4>
+    <!-- VAD KUNDER SÄGER – design C.
+         Korten till höger är citat från samarbeten. När du har fler Trustpilot-omdömen
+         byter vi ut dem eller lägger till Trustpilot-kort. -->
+    <section id="portfolio" class="portfolio reviews">
+        <div class="reviews-wrap">
+            <div class="reviews-left">
+                <h2>Vad kunder <span class="hand">säger</span></h2>
+                <p class="reviews-text">Varumärken jag har jobbat med om samarbetet – och om videorna.</p>
+
+                <!-- Plats för Trustpilots betygswidget (TrustScore) när du har fler omdömen -->
+
+                <div class="reviews-buttons">
+                    <a class="cta" href="https://se.trustpilot.com/review/johannabredinger.se" target="_blank" rel="noopener">Läs omdömen på Trustpilot</a>
                 </div>
-            </div>
-            <div class="video-trigger">
-                <img src="thumbnails/nips.jpg" alt="Nips">
-                <div class="video-overlay-text">
-                    <div class="center-text">
-                        <p>"Stort tack för fin video. Kanon att du gjorde en tydlig hook i början
-                        och en CTA i slutet samt visade före och efter i olika plagg"
-                    </p>
+
+                <!-- Trustpilot: knapp för att lämna ett omdöme (Review Collector) -->
+                <div class="review-cta">
+                    <p class="review-cta-text">Har vi jobbat ihop? Jag blir jätteglad för ett omdöme <span class="hand-heart">♡</span></p>
+                    <div class="trustpilot-widget" data-locale="sv-SE" data-template-id="56278e9abfbbba0bdcd568bc" data-businessunit-id="6b1d14f37fbf01aead8ade76" data-style-height="52px" data-style-width="100%">
+                        <a href="https://se.trustpilot.com/review/johannabredinger.se" target="_blank" rel="noopener">Recensera mig på Trustpilot</a>
                     </div>
-                    <h4>~Nips</h4>
                 </div>
             </div>
 
-            <div class="video-trigger">
-                <img src="thumbnails/bjorkhair.jpg" alt="Björk Hair">
-                <div class="video-overlay-text">
-                    <div class="center-text">
-                        <p>"Vi har kikat på din reel om LAGA och tycker den är toppen! Jättefint jobb!"
-                    </p>
-                    </div>
-                    <h4>~Björk Hair</h4>
-                </div>
-            </div>
-
-            <div class="video-trigger">
-                <img src="thumbnails/thumbnail_IMG_2319.jpg" alt="Desenio">
-                <div class="video-overlay-text">
-                    <div class="center-text">
-                        <p>"Tack för samarbetet, det ser jättefint ut!"
-                    </p>
-                    </div>
-                    <h4>~Desenio</h4>
-                </div>
+            <div class="reviews-cards">
+                <!-- Verifierat omdöme från Trustpilot -->
+                <figure class="review-card review-card-tp">
+                    <span class="review-tp-label">Från Trustpilot · Verifierat ✓</span>
+                    <div class="review-stars" aria-label="5 av 5 stjärnor">★★★★★</div>
+                    <blockquote><strong>Superbra!</strong> Jättefin video och bra kommunikation</blockquote>
+                    <figcaption>
+                        <span class="review-avatar review-initials" aria-hidden="true">FE</span>
+                        <span><b>Felizia</b><small><a href="https://se.trustpilot.com/review/johannabredinger.se" target="_blank" rel="noopener">Visa på Trustpilot</a></small></span>
+                    </figcaption>
+                </figure>
+                <figure class="review-card">
+                    <span class="review-quote" aria-hidden="true">“</span>
+                    <blockquote>Vi älskar ditt content – så bra jobbat!! Tack för ett så smidigt samarbete, vi hör mer än gärna av oss i framtiden.</blockquote>
+                    <figcaption><span><b>Smitten</b><small>UGC-samarbete</small></span></figcaption>
+                </figure>
+                <figure class="review-card">
+                    <span class="review-quote" aria-hidden="true">“</span>
+                    <blockquote>Stort tack för fin video. Kanon att du gjorde en tydlig hook i början och en CTA i slutet samt visade före och efter i olika plagg.</blockquote>
+                    <figcaption><span><b>Nips</b><small>UGC-samarbete</small></span></figcaption>
+                </figure>
+                <figure class="review-card">
+                    <span class="review-quote" aria-hidden="true">“</span>
+                    <blockquote>Vi har kikat på din reel om LAGA och tycker den är toppen! Jättefint jobb!</blockquote>
+                    <figcaption><span><b>Björk Hair</b><small>UGC-samarbete</small></span></figcaption>
+                </figure>
+                <figure class="review-card">
+                    <span class="review-quote" aria-hidden="true">“</span>
+                    <blockquote>Tack för samarbetet, det ser jättefint ut!</blockquote>
+                    <figcaption><span><b>Desenio</b><small>UGC-samarbete</small></span></figcaption>
+                </figure>
             </div>
         </div>
     </section>
@@ -363,6 +377,7 @@
         <p class="contact-email">Hellre mejl? <a href="mailto:ugc@johannabredinger.se">ugc@johannabredinger.se</a></p>
         <p class="faq-link">Har du frågor om priser, leverans eller rättigheter? <a href="faq.html">Läs vanliga frågor →</a></p>
 
+
         <div class="write-message">Eller skriv ett meddelande</div>
 
         <form class="contact-form" id="contactForm">
@@ -392,7 +407,7 @@ emailjs.init("HElwQqVcjj0J-ge7-");
 </script>
 
 <script src="https://assets.calendly.com/assets/external/widget.js"></script>
-<script src="script.js?v=3" defer></script>
+<script src="script.js?v=5" defer></script>
 
 </body>
 </html>

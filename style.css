@@ -2717,3 +2717,246 @@ header .main-menu a {
     z-index: 1;
     background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.35));
 }
+
+/* =========================================================
+   TRUSTPILOT: knapp för att lämna ett omdöme
+   ========================================================= */
+.review-cta {
+    max-width: 300px;
+    margin: 30px auto 0;
+    padding: 18px 20px 14px;
+    background: rgba(255, 255, 255, 0.55);
+    border: 1px solid rgba(197, 140, 132, 0.3);
+    border-radius: 16px;
+}
+
+.review-cta-text {
+    margin: 0 0 8px;
+    font-size: 14px;
+    color: var(--text-soft);
+}
+
+.hand-heart {
+    color: var(--accent);
+}
+
+/* reservlänk som syns om Trustpilots script inte hinner ladda */
+.review-cta .trustpilot-widget a {
+    color: var(--accent-dark);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+/* =========================================================
+   VAD KUNDER SÄGER (design C): text + knappar till vänster, kort till höger
+   ========================================================= */
+.reviews-wrap {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 50px;
+    max-width: 1060px;
+    margin: 0 auto;
+    align-items: center;
+    text-align: left;
+}
+
+.reviews-left h2 {
+    margin: 0 0 12px;
+}
+
+.reviews-text {
+    color: var(--text-soft);
+    line-height: 1.6;
+    margin: 0 0 22px;
+    max-width: 380px;
+}
+
+.reviews-buttons .cta {
+    margin-top: 0;
+}
+
+.reviews .review-cta {
+    margin: 22px 0 0;
+}
+
+.reviews-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.review-card {
+    margin: 0;
+    background: #fff;
+    border-radius: 20px;
+    padding: 22px 20px 18px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* lekfull lutning på första och sista kortet */
+.review-card:nth-child(1) { transform: rotate(-1.2deg); }
+.review-card:nth-child(4) { transform: rotate(1.2deg); }
+
+.review-card:hover {
+    transform: translateY(-4px) rotate(0deg);
+    box-shadow: 0 14px 30px rgba(197, 140, 132, 0.2);
+}
+
+.review-quote {
+    font-family: var(--font-heading);
+    font-size: 46px;
+    line-height: 0.6;
+    height: 20px;
+    color: var(--accent);
+}
+
+.review-card blockquote {
+    margin: 0;
+    flex: 1;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #4a3f3d;
+}
+
+.review-card figcaption {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-top: 1px solid rgba(197, 140, 132, 0.25);
+    padding-top: 12px;
+}
+
+.review-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    background: var(--blush);
+}
+
+.review-card figcaption b {
+    display: block;
+    font-size: 14px;
+}
+
+.review-card figcaption small {
+    font-size: 12px;
+    color: var(--text-soft);
+}
+
+/* reveal får inte skriva över korts lutning när den är klar */
+.review-card.reveal.visible:nth-child(1) { transform: rotate(-1.2deg); }
+.review-card.reveal.visible:nth-child(4) { transform: rotate(1.2deg); }
+.review-card.reveal.visible:hover { transform: translateY(-4px) rotate(0deg); }
+
+@media (max-width: 768px) {
+    .reviews-wrap {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        text-align: center;
+    }
+
+    .reviews-text {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .reviews .review-cta {
+        margin: 22px auto 0;
+    }
+
+    .reviews-cards {
+        grid-template-columns: 1fr;
+        text-align: left;
+    }
+
+    .review-card:nth-child(1),
+    .review-card:nth-child(4),
+    .review-card.reveal.visible:nth-child(1),
+    .review-card.reveal.visible:nth-child(4) {
+        transform: none;
+    }
+}
+
+/* ---------- Verifierat Trustpilot-omdöme: brett kort överst ---------- */
+.review-card-tp {
+    grid-column: 1 / -1;
+    position: relative;
+    border: 2px solid var(--accent);
+    box-shadow: 0 12px 28px rgba(197, 140, 132, 0.25);
+}
+
+.reviews-cards .review-card-tp,
+.reviews-cards .review-card-tp.reveal.visible {
+    transform: none;
+}
+
+.reviews-cards .review-card:nth-child(2) { transform: rotate(-1.2deg); }
+.reviews-cards .review-card:nth-child(5) { transform: rotate(1.2deg); }
+.reviews-cards .review-card:nth-child(1):not(.review-card-tp) { transform: none; }
+
+.review-tp-label {
+    position: absolute;
+    top: -12px;
+    right: 18px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 8px;
+}
+
+.review-stars {
+    color: var(--accent);
+    font-size: 20px;
+    letter-spacing: 3px;
+    line-height: 1;
+}
+
+.review-card-tp blockquote {
+    font-size: 16px;
+}
+
+.review-card-tp blockquote strong {
+    font-family: var(--font-heading);
+    font-size: 18px;
+    display: block;
+    margin-bottom: 4px;
+    color: #2c2c2c;
+}
+
+.review-initials {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent-dark);
+}
+
+.review-card figcaption small a {
+    color: var(--accent-dark);
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .reviews-cards .review-card:nth-child(2),
+    .reviews-cards .review-card:nth-child(5) {
+        transform: none;
+    }
+}
+
+/* bara andra och sista kortet lutar när Trustpilot-kortet ligger först */
+.reviews-cards .review-card:nth-child(4),
+.reviews-cards .review-card.reveal.visible:nth-child(4) {
+    transform: none;
+}
+.reviews-cards .review-card.reveal.visible:nth-child(2) { transform: rotate(-1.2deg); }
+.reviews-cards .review-card.reveal.visible:nth-child(5) { transform: rotate(1.2deg); }
+.reviews-cards .review-card.reveal.visible:hover { transform: translateY(-4px) rotate(0deg); }
