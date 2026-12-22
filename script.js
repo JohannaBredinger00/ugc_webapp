@@ -329,6 +329,14 @@ if (!reduceMotion && "IntersectionObserver" in window) {
     revealTargets.forEach(el => revealObserver.observe(el));
 }
 
+// ---------------- HERO-VIDEO ----------------
+// Stoppa bakgrundsvideon om besökaren har valt mindre rörelse i sina inställningar
+const heroVideo = document.querySelector(".hero-video");
+if (heroVideo && reduceMotion) {
+    heroVideo.removeAttribute("autoplay");
+    heroVideo.pause();
+}
+
 // ---------------- LEVANDE ORD I HERO ----------------
 const rotatorWords = document.querySelectorAll(".rotator-word");
 if (rotatorWords.length > 1 && !reduceMotion) {

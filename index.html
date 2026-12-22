@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Caveat:wght@600;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=3" />
 
     <link rel="icon" href="images/initialerjb.png" type="image/png">
 
@@ -51,6 +51,11 @@
     </header>
 
     <section id="hero" class="hero">
+        <!-- Rullande showreel i bakgrunden (images/hero.mp4). Bilden visas tills videon har laddat. -->
+        <video class="hero-video" autoplay muted loop playsinline preload="auto"
+               poster="images/hero-poster.jpg" aria-hidden="true">
+            <source src="images/hero.mp4" type="video/mp4">
+        </video>
         <h2>Jag skapar innehåll som
             <span class="rotator" aria-live="polite">
                 <!-- Orden som byts ut – ändra eller lägg till fritt -->
@@ -387,9 +392,7 @@ emailjs.init("HElwQqVcjj0J-ge7-");
 </script>
 
 <script src="https://assets.calendly.com/assets/external/widget.js"></script>
-<script src="script.js" defer></script>
-
-<script src="script.js?v=2" defer></script>
+<script src="script.js?v=3" defer></script>
 
 </body>
 </html>
