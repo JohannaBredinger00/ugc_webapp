@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Caveat:wght@600;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="style.css?v=6" />
+    <link rel="stylesheet" href="style.css?v=7" />
 
     <link rel="icon" href="images/initialerjb.png" type="image/png">
 
@@ -34,6 +34,12 @@
     <header>
         <nav>
             <div class="nav-right"></div>
+            <!-- Syns bara på mobilen: namn till vänster, hamburgarknapp till höger -->
+            <a href="#hero" class="nav-brand">Johanna <em>Bredinger</em></a>
+            <button class="menu-toggle" type="button" aria-label="Öppna menyn" aria-expanded="false" aria-controls="navPanel">
+                <span></span><span></span><span></span>
+            </button>
+            <div class="nav-panel" id="navPanel">
             <ul class="main-menu">
                 <li><a href="#hero">Hem</a></li>
                 <li><a href="#videos">Videor</a></li>
@@ -51,15 +57,27 @@
                     <img src="images/tiktok.svg" alt="TikTok">
                 </a>
             </div>
+            </div>
         </nav>
     </header>
 
     <section id="hero" class="hero">
-        <!-- Rullande showreel i bakgrunden (images/hero.mp4). Bilden visas tills videon har laddat. -->
+        <!-- Rullande showreel i bakgrunden (images/hero.mp4, på mobilen images/hero-mobil.mp4). Bilden visas tills videon har laddat. -->
         <video class="hero-video" autoplay muted loop playsinline preload="auto"
                poster="images/hero-poster.jpg" aria-hidden="true">
             <source src="images/hero.mp4" type="video/mp4">
         </video>
+        <script>
+            /* Stående version på mobilen, så att alla klipp syns */
+            (function () {
+                var v = document.querySelector(".hero-video");
+                if (v && window.matchMedia("(max-width: 768px)").matches) {
+                    v.poster = "images/hero-mobil-poster.jpg";
+                    v.querySelector("source").src = "images/hero-mobil.mp4";
+                    v.load();
+                }
+            })();
+        </script>
         <h2>Jag skapar innehåll som
             <span class="rotator" aria-live="polite">
                 <!-- Orden som byts ut – ändra eller lägg till fritt -->
@@ -255,6 +273,9 @@
 
                 <!-- Plats för Trustpilots betygswidget (TrustScore) när du har fler omdömen -->
 
+                <div class="reviews-buttons">
+                    <a class="cta" href="https://se.trustpilot.com/review/johannabredinger.se" target="_blank" rel="noopener">Läs omdömen på Trustpilot</a>
+                </div>
 
                 <!-- Trustpilot: knapp för att lämna ett omdöme (Review Collector) -->
                 <div class="review-cta">
@@ -279,22 +300,22 @@
                 <figure class="review-card">
                     <span class="review-quote" aria-hidden="true">“</span>
                     <blockquote>Vi älskar ditt content – så bra jobbat!! Tack för ett så smidigt samarbete, vi hör mer än gärna av oss i framtiden.</blockquote>
-                    <figcaption><span><b>Smitten</b><small>UGC-samarbete</small></span></figcaption>
+                    <figcaption><img src="thumbnails/smitten.jpg" alt="" class="review-avatar"><span><b>Smitten</b><small>UGC-samarbete</small></span></figcaption>
                 </figure>
                 <figure class="review-card">
                     <span class="review-quote" aria-hidden="true">“</span>
                     <blockquote>Stort tack för fin video. Kanon att du gjorde en tydlig hook i början och en CTA i slutet samt visade före och efter i olika plagg.</blockquote>
-                    <figcaption><span><b>Nips</b><small>UGC-samarbete</small></span></figcaption>
+                    <figcaption><img src="thumbnails/nips.jpg" alt="" class="review-avatar"><span><b>Nips</b><small>UGC-samarbete</small></span></figcaption>
                 </figure>
                 <figure class="review-card">
                     <span class="review-quote" aria-hidden="true">“</span>
                     <blockquote>Vi har kikat på din reel om LAGA och tycker den är toppen! Jättefint jobb!</blockquote>
-                    <figcaption><span><b>Björk Hair</b><small>UGC-samarbete</small></span></figcaption>
+                    <figcaption><img src="thumbnails/bjorkhair.jpg" alt="" class="review-avatar"><span><b>Björk Hair</b><small>UGC-samarbete</small></span></figcaption>
                 </figure>
                 <figure class="review-card">
                     <span class="review-quote" aria-hidden="true">“</span>
                     <blockquote>Tack för samarbetet, det ser jättefint ut!</blockquote>
-                    <figcaption><span><b>Desenio</b><small>UGC-samarbete</small></span></figcaption>
+                    <figcaption><img src="thumbnails/thumbnail_IMG_2319.jpg" alt="" class="review-avatar"><span><b>Desenio</b><small>UGC-samarbete</small></span></figcaption>
                 </figure>
             </div>
         </div>
@@ -404,6 +425,7 @@ emailjs.init("HElwQqVcjj0J-ge7-");
 </script>
 
 <script src="https://assets.calendly.com/assets/external/widget.js"></script>
+<script src="menu.js" defer></script>
 <script src="script.js?v=5" defer></script>
 
 </body>
